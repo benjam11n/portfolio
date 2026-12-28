@@ -1,4 +1,3 @@
-import merge from "lodash.merge";
 import type { Metadata } from "next";
 
 import {
@@ -18,13 +17,11 @@ import {
   VERIFICATION,
 } from "./constants";
 
-type MetadataGenerator = Omit<Metadata, "description" | "title"> & {
+type MetadataGenerator = {
   title: string;
   description: string;
   image?: string;
   canonical?: string;
-  keywords?: string[];
-  robots?: Metadata["robots"];
 };
 
 export const createMetadata = ({
@@ -32,17 +29,14 @@ export const createMetadata = ({
   description,
   image,
   canonical,
-  keywords = KEYWORDS,
-  robots = ROBOTS,
-  ...properties
 }: MetadataGenerator): Metadata => {
   const parsedTitle = `${title} | ${APPLICATION_NAME}`;
-  const defaultMetadata: Metadata = {
+  return {
     alternates: canonical ? { canonical } : undefined,
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
-      title: parsedTitle,
+      title: APPLICATION_NAME,
     },
     applicationName: APPLICATION_NAME,
     authors: [AUTHOR],
@@ -56,7 +50,7 @@ export const createMetadata = ({
       telephone: false,
     },
     icons: ICONS,
-    keywords,
+    keywords: KEYWORDS,
     manifest: "/manifest.webmanifest",
     metadataBase: new URL(SITE_URL),
     openGraph: {
@@ -69,7 +63,7 @@ export const createMetadata = ({
     other: OTHER_META,
     publisher: PUBLISHER,
     referrer: REFERRER,
-    robots,
+    robots: ROBOTS,
     title: parsedTitle,
     twitter: {
       ...TWITTER_CARD_DEFAULTS,
@@ -79,8 +73,4 @@ export const createMetadata = ({
     },
     verification: VERIFICATION,
   };
-
-  const metadata: Metadata = merge(defaultMetadata, properties);
-
-  return metadata;
 };

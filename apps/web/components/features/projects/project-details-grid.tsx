@@ -80,14 +80,13 @@ export const ProjectDetailsGrid = ({ project }: ProjectDetailsGridProps) => {
             <span className="mb-2 block font-bold font-mono text-muted-foreground text-xs uppercase tracking-[0.2em]">
               {detail.label}
             </span>
-            <span className="block font-semibold text-foreground text-md">
+            <span className="block font-semibold text-foreground">
               {detail.value}
             </span>
           </Card3D>
         ))}
       </div>
 
-      {/* Project Visual Below Grid */}
       {project.video_overview && (
         <>
           <button

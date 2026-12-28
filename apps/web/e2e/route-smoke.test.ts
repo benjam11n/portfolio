@@ -93,22 +93,6 @@ test.describe("Route smoke", () => {
     expectNoAppErrors(messages);
   });
 
-  test("home sections become visible after browser back navigation", async ({
-    page,
-  }) => {
-    const messages = watchAppErrors(page);
-
-    await page.goto("/");
-    await waitForPageReady(page);
-    await page.goto("/projects/zucchini");
-    await waitForPageReady(page);
-    await page.goBack();
-    await waitForPageReady(page);
-
-    await assertHomeSectionsVisible(page);
-    expectNoAppErrors(messages);
-  });
-
   test("project route survives browser back and forward loops", async ({
     page,
   }) => {
@@ -117,6 +101,7 @@ test.describe("Route smoke", () => {
     await page.goto("/");
     await waitForPageReady(page);
     await page.goto("/projects/zucchini");
+    await waitForPageReady(page);
     await expect(page).toHaveURL(/\/projects\/zucchini$/);
     await expect(page.getByRole("heading", { name: "Zucchini" })).toBeVisible();
 

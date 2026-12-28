@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { BrowserName, Locator, Page } from "@playwright/test";
 
-import { enableMotion, waitForPageReady } from "./fixtures";
+import { enableMotion, screenshotStyles, waitForPageReady } from "./fixtures";
 
 const VIEWPORT = { height: 900, width: 1440 };
 const STATE_SETTLE_MS = 700;
@@ -19,22 +19,7 @@ const prepareHomepage = async (page: Page, browserName: BrowserName) => {
   await waitForPageReady(page);
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        caret-color: transparent !important;
-      }
-
-      html {
-        scroll-behavior: auto !important;
-      }
-
-      video {
-        visibility: hidden !important;
-      }
-    `,
+    content: screenshotStyles + "html { scroll-behavior: auto !important; }",
   });
 
   const interactiveCards = page.locator("[role='presentation']");

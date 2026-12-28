@@ -23,7 +23,6 @@ export const ScrollLink = forwardRef<HTMLAnchorElement, ScrollLinkProps>(
     const isSamePageHashLink =
       pathname === ROUTES.HOME && hashHref.startsWith("#");
 
-    // Construct the correct href for the Link component
     // If it's an anchor link and we're not on home, make it absolute (e.g. "/#about")
     const linkHref =
       pathname !== ROUTES.HOME && hashHref.startsWith("#")
@@ -38,6 +37,11 @@ export const ScrollLink = forwardRef<HTMLAnchorElement, ScrollLinkProps>(
 
         if (
           event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0 ||
           !isSamePageHashLink ||
           window.location.hash !== hashHref
         ) {

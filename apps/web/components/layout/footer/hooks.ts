@@ -32,9 +32,7 @@ export const useFooterTime = () => {
       clearTimeout(timeoutId);
       timeoutId = undefined;
 
-      if (!document.hidden) {
-        scheduleUpdate();
-      }
+      scheduleUpdate();
     };
 
     timeoutId = setTimeout(scheduleUpdate, 0);

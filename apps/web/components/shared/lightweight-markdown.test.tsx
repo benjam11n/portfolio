@@ -29,7 +29,6 @@ describe("lightweight markdown", () => {
     );
 
     const linkElement = container.querySelector("a");
-    expect(linkElement).toBeDefined();
     expect(linkElement?.getAttribute("href")).toBe("https://example.com");
     expect(linkElement?.getAttribute("target")).toBe("_blank");
     expect(linkElement?.getAttribute("rel")).toBe("noopener noreferrer");

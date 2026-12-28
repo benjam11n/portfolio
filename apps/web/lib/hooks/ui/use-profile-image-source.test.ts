@@ -1,29 +1,20 @@
 import { act, renderHook } from "@testing-library/react";
+import gsap from "gsap";
 import { useTheme } from "next-themes";
 import { createRef } from "react";
 
 import { useProfileImageSource } from "./use-profile-image-source";
 
-const mocks = vi.hoisted(() => ({
-  fromTo: vi.fn(),
-  resolvedTheme: "dark" as string | undefined,
-}));
+let resolvedTheme: string | undefined;
 
 vi.mock(import("next-themes"));
 
-vi.mock(import("gsap") as unknown as string, () => ({
-  default: {
-    fromTo: mocks.fromTo,
-  },
-}));
-
 describe(useProfileImageSource, () => {
   beforeEach(() => {
-    mocks.fromTo.mockClear();
-    mocks.resolvedTheme = "dark";
+    vi.mocked(gsap.fromTo).mockClear();
+    resolvedTheme = "dark";
     vi.mocked(useTheme).mockImplementation(
-      () =>
-        ({ resolvedTheme: mocks.resolvedTheme }) as ReturnType<typeof useTheme>
+      () => ({ resolvedTheme }) as ReturnType<typeof useTheme>
     );
   });
 
@@ -31,11 +22,11 @@ describe(useProfileImageSource, () => {
     const { result } = renderHook(() => useProfileImageSource());
 
     expect(result.current).toBe("/benjamin.avif");
-    expect(mocks.fromTo).not.toHaveBeenCalled();
+    expect(vi.mocked(gsap.fromTo)).not.toHaveBeenCalled();
   });
 
   it("uses the light image after hydration when the resolved theme is light", () => {
-    mocks.resolvedTheme = "light";
+    resolvedTheme = "light";
 
     const { result } = renderHook(() => useProfileImageSource());
 
@@ -50,14 +41,14 @@ describe(useProfileImageSource, () => {
       useProfileImageSource({ animationRef })
     );
 
-    expect(mocks.fromTo).not.toHaveBeenCalled();
+    expect(vi.mocked(gsap.fromTo)).not.toHaveBeenCalled();
 
     act(() => {
-      mocks.resolvedTheme = "light";
+      resolvedTheme = "light";
       rerender();
     });
 
-    expect(mocks.fromTo).toHaveBeenCalledWith(
+    expect(vi.mocked(gsap.fromTo)).toHaveBeenCalledWith(
       animationRef.current,
       {
         autoAlpha: 0.8,
@@ -84,10 +75,10 @@ describe(useProfileImageSource, () => {
     );
 
     act(() => {
-      mocks.resolvedTheme = "light";
+      resolvedTheme = "light";
       rerender();
     });
 
-    expect(mocks.fromTo).not.toHaveBeenCalled();
+    expect(vi.mocked(gsap.fromTo)).not.toHaveBeenCalled();
   });
 });

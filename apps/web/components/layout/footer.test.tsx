@@ -45,6 +45,13 @@ describe(Footer, () => {
     });
 
     expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
-    expect(screen.getByText(/Benjamin Wang/)).toBeInTheDocument();
+    const time = new Date().toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZoneName: "short",
+    });
+    expect(screen.getByText(time)).toBeInTheDocument();
+    expect(screen.getByText("© 2026 Benjamin Wang")).toBeInTheDocument();
   });
 });

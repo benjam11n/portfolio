@@ -27,7 +27,6 @@ export const About = () => {
 
   return (
     <SectionCard id="about" title="About Me">
-      {/* Content Wrapper */}
       <div className="flex flex-col gap-4" ref={containerRef}>
         <AboutImages
           profileImageRef={profileImageRef}

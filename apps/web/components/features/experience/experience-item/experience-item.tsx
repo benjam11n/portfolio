@@ -11,7 +11,6 @@ import {
 } from "@/components/features/experience/experience-item/utils";
 import { Card3D } from "@/components/shared/effects/card-3d";
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
-import { useMobileDetection } from "@/lib/hooks/utils/use-mobile-detection";
 import type { Experience } from "@/lib/types";
 
 interface ExperienceItemProps {
@@ -20,7 +19,6 @@ interface ExperienceItemProps {
 
 export const ExperienceItem = ({ item }: ExperienceItemProps) => {
   const shouldReduceMotion = useShouldReduceMotion();
-  const isMobile = useMobileDetection();
   const hasPoints = item.points.length > 0;
   const durationLabel = getExperienceDurationLabel(item);
   const ids = getExperienceAriaIds(item.id);
@@ -62,7 +60,7 @@ export const ExperienceItem = ({ item }: ExperienceItemProps) => {
         type="button"
       >
         {summary}
-        {isMobile && <ExperienceMobileToggle isOpen={isOpen} />}
+        <ExperienceMobileToggle isOpen={isOpen} />
         <ExperiencePoints
           contentId={ids.contentId}
           isOpen={isOpen}

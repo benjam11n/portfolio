@@ -14,22 +14,29 @@ test.describe("Homepage performance budgets", () => {
   );
 
   test("keeps homepage media within route budget", async ({ page }) => {
-    const responses: { bytes: number; pathname: string }[] = [];
+    const pending: Promise<{ bytes: number; pathname: string }>[] = [];
 
-    page.on("response", async (response) => {
+    page.on("response", (response) => {
       const url = new URL(response.url());
-      if (!isHomepageMediaPath(url.pathname)) {
+      const pathname =
+        url.pathname === "/_next/image"
+          ? (url.searchParams.get("url") ?? "")
+          : url.pathname;
+      if (
+        !isHomepageMediaPath(pathname) ||
+        !["image", "video"].includes(
+          response.headers()["content-type"]?.split("/")[0]
+        )
+      ) {
         return;
       }
 
       const contentLength = response.headers()["content-length"];
-      const responseBody = contentLength ? null : await response.body();
-      const bytes = contentLength ? Number(contentLength) : responseBody.length;
-
-      responses.push({
-        bytes,
-        pathname: url.pathname,
-      });
+      pending.push(
+        contentLength
+          ? Promise.resolve({ bytes: Number(contentLength), pathname })
+          : response.body().then((body) => ({ bytes: body.length, pathname }))
+      );
     });
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -45,6 +52,8 @@ test.describe("Homepage performance budgets", () => {
       page.getByRole("heading", { exact: true, name: "Contact" })
     ).toBeVisible();
 
+    const responses = await Promise.all(pending);
+    expect(responses.length).toBeGreaterThan(0);
     const totalHomepageMediaBytes = responses.reduce(
       (sum, response) => sum + response.bytes,
       0
@@ -56,7 +65,7 @@ test.describe("Homepage performance budgets", () => {
       response.pathname.endsWith("/video.mp4")
     );
     const previewVideoRequests = responses.filter((response) =>
-      response.pathname.endsWith("/preview.mp4")
+      response.pathname.endsWith("preview.mp4")
     );
 
     expect(totalHomepageMediaBytes).toBeLessThanOrEqual(

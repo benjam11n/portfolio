@@ -39,21 +39,19 @@ export const Hero = () => {
 
         <HeroTitle skip={skip} />
 
-        {/* Role */}
         <h2
           className={cn(
-            "mb-6 font-medium text-md text-muted-foreground",
+            "mb-6 font-medium text-muted-foreground",
             !skip && "motion-safe:animate-rise"
           )}
         >
           {HERO_CONTENT.role}
         </h2>
 
-        {/* Description */}
         <div
           className={cn("mb-8 max-w-sm", !skip && "motion-safe:animate-rise")}
         >
-          <LightweightMarkdown className="font-sans text-foreground text-md leading-relaxed">
+          <LightweightMarkdown className="font-sans text-foreground leading-relaxed">
             {HERO_CONTENT.description}
           </LightweightMarkdown>
         </div>

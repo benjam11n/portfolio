@@ -96,7 +96,7 @@ describe(useActiveSection, () => {
       intersectionCallback(
         [
           createMockIntersectionEntry({
-            id: "section1",
+            id: "section2",
             intersectionRatio: 0.8,
             isIntersecting: true,
           }),
@@ -106,7 +106,7 @@ describe(useActiveSection, () => {
     });
 
     await waitFor(() => {
-      expect(result.current).toBe("section1");
+      expect(result.current).toBe("section2");
     });
 
     act(() => {
@@ -127,7 +127,7 @@ describe(useActiveSection, () => {
       );
     });
 
-    expect(result.current).toBe("section1");
+    expect(result.current).toBe("section2");
   });
 
   it("resets to the first section when the pathname changes", () => {

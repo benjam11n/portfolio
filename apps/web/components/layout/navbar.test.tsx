@@ -1,23 +1,11 @@
 import { render, screen } from "@repo/testing/test-utils";
 
+import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
+import { useActiveSection } from "@/lib/hooks/ui/use-active-section";
+
 import { Navbar } from "./navbar";
-
-const mockActiveSection = vi.fn();
-const mockShouldReduceMotion = vi.fn();
-
-vi.mock(
-  import("@/lib/hooks/performance/use-should-reduce-motion") as unknown as string,
-  () => ({
-    useShouldReduceMotion: () => mockShouldReduceMotion(),
-  })
-);
-
-vi.mock(
-  import("@/lib/hooks/ui/use-active-section") as unknown as string,
-  () => ({
-    useActiveSection: () => mockActiveSection(),
-  })
-);
+vi.mock(import("@/lib/hooks/ui/use-active-section"));
+vi.mock(import("@/lib/hooks/performance/use-should-reduce-motion"));
 
 vi.mock(
   import("@/components/shared/theme-toggle") as unknown as string,
@@ -35,12 +23,12 @@ vi.mock(
 
 describe(Navbar, () => {
   beforeEach(() => {
-    mockActiveSection.mockReturnValue("hero");
-    mockShouldReduceMotion.mockReturnValue(false);
+    vi.mocked(useActiveSection).mockReturnValue("hero");
+    vi.mocked(useShouldReduceMotion).mockReturnValue(false);
   });
 
   it("removes backdrop blur when motion is reduced", () => {
-    mockShouldReduceMotion.mockReturnValue(true);
+    vi.mocked(useShouldReduceMotion).mockReturnValue(true);
 
     render(<Navbar />);
 
@@ -69,7 +57,7 @@ describe(Navbar, () => {
   });
 
   it("highlights the active section returned by the section-tracking hook", () => {
-    mockActiveSection.mockReturnValue("projects");
+    vi.mocked(useActiveSection).mockReturnValue("projects");
 
     render(<Navbar />);
 

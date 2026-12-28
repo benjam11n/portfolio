@@ -7,18 +7,12 @@ import type { Experience } from "@/lib/types";
 
 interface ExperienceIconProps {
   item: Experience;
-  shouldReduceMotion: boolean;
+  playPreview: boolean;
 }
 
-export const ExperienceIcon = ({
-  item,
-  shouldReduceMotion,
-}: ExperienceIconProps) => {
+export const ExperienceIcon = ({ item, playPreview }: ExperienceIconProps) => {
   const iconScale = item.iconScale ?? EXPERIENCE_DEFAULT_ICON_SCALE;
-  const shouldAutoplayPreview =
-    Boolean(item.preview_video) && !shouldReduceMotion;
-
-  if (!shouldAutoplayPreview) {
+  if (!item.preview_video || !playPreview) {
     return (
       <BorderedImage
         alt={item.name}

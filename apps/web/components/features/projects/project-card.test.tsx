@@ -31,7 +31,6 @@ describe(ProjectCard, () => {
 
   it("renders the project image and technology icon", () => {
     render(<ProjectCard project={mockProject} />);
-    // Check for alt text
     const img = screen.getByAltText("Test Project - Subtitle");
     expect(img).toBeInTheDocument();
     expect(screen.getByAltText("React")).toHaveAttribute(

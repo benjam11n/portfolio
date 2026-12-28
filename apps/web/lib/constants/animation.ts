@@ -1,27 +1,14 @@
 /**
- * Animation utility constants for consistent and performant animations.
- * These constants ensure animations stay within budget and provide a smooth user experience.
- */
-
-/**
  * Maximum animation durations in milliseconds.
  * No animation should exceed 2 seconds unless user-initiated (per acceptance criteria).
  */
 export const ANIMATION_DURATION = {
-  /** Long transition duration (800ms) - use sparingly */
   LONG: 800,
-  /** Medium-fast transition duration (500ms) */
   MEDIUM_FAST: 500,
-  /** Quick micro-interaction duration (300ms) */
   QUICK: 300,
-  /** Standard transition duration (600ms) - most commonly used */
   STANDARD: 600,
 } as const;
 
-/**
- * GSAP easing functions for smooth animations.
- * These are the easing functions used throughout the application.
- */
 export const ANIMATION_EASING = {
   /** Medium overshoot for moderate emphasis */
   BACK_MEDIUM: "back.out(1.5)",
@@ -39,11 +26,8 @@ export const ANIMATION_EASING = {
 
 /**
  * Stagger timing for sequential animations (in seconds).
- * These values create natural rhythm when animating multiple elements.
  */
 export const ANIMATION_STAGGER = {
-  /** Quick stagger for rapid sequences */
   QUICK: 0.05,
-  /** Slow stagger for deliberate sequences */
   SLOW: 0.15,
 } as const;

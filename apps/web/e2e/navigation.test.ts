@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import { enableMotion, waitForPageReady } from "./fixtures";
 
-// Regex patterns at top level
 const ABOUT_HASH_REGEX = /#about$/;
 const SKIP_LINK_REGEX = /skip to main content/i;
 const TOGGLE_THEME_REGEX = /toggle theme/i;
@@ -86,4 +85,23 @@ test.describe("Navigation", () => {
       )
       .not.toBe(initialIsDark);
   });
+});
+
+test("magnetic links respond again after switching layouts", async ({
+  page,
+}) => {
+  await enableMotion(page);
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "View Projects" });
+  const magnet = link.locator("../..");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(magnet).not.toHaveClass(/pointer-events-none/);
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await expect(magnet).toHaveClass(/pointer-events-none/);
+  await link.hover({ position: { x: 12, y: 12 } });
+  await expect
+    .poll(() =>
+      magnet.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)
+    )
+    .toBeLessThan(-1);
 });

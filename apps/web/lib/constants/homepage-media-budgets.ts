@@ -13,7 +13,6 @@ interface HomepageRouteBudget {
 interface HomepageMediaBudgets {
   experiences: {
     image: HomepageMediaRule;
-    poster: HomepageMediaRule;
     previewVideo: HomepageMediaRule;
   };
   projects: {
@@ -32,10 +31,6 @@ export const HOMEPAGE_MEDIA_BUDGETS: HomepageMediaBudgets = {
     image: {
       bytes: 175 * KB,
       label: "Experience image",
-    },
-    poster: {
-      bytes: 175 * KB,
-      label: "Experience poster",
     },
     previewVideo: {
       bytes: 60 * KB,

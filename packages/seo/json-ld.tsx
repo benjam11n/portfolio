@@ -17,6 +17,3 @@ export const JsonLd = ({ code }: JsonLdProps) => (
     {escapeJsonForHtml(JSON.stringify(code))}
   </script>
 );
-
-// Re-export specific types from schema-dts
-export type { Thing, WithContext } from "schema-dts";

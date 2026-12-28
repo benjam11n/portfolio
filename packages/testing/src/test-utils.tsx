@@ -4,8 +4,6 @@ import type { RenderOptions } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement, ReactNode } from "react";
 
-// Define a type for the providers' props if needed
-// For now, we just mock the necessary providers
 const AllTheProviders = ({ children }: { children: ReactNode }) => (
   <TooltipProvider delayDuration={0}>{children}</TooltipProvider>
 );

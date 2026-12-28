@@ -1,7 +1,4 @@
 {
   "extends": "./nextjs.json",
-  "include": ["./validation/nextjs-check.tsx"],
-  "compilerOptions": {
-    "strictNullChecks": true
-  }
+  "include": ["./validation/nextjs-check.tsx"]
 }

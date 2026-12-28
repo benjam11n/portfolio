@@ -75,9 +75,8 @@ export const auditHomepageMedia = ({
   for (const project of projects) {
     if (
       project.preview_video &&
-      !project.preview_video
-        .toLowerCase()
-        .endsWith(HOMEPAGE_MEDIA_EXTENSIONS.previewVideo)
+      path.basename(project.preview_video) !==
+        HOMEPAGE_MEDIA_EXTENSIONS.previewVideo
     ) {
       issues.push({
         field: "preview_video",
@@ -124,12 +123,6 @@ export const auditHomepageMedia = ({
       "preview_video",
       item.preview_video,
       experienceBudget.previewVideo
-    );
-    check(
-      item.name,
-      "preview_poster",
-      item.preview_poster,
-      experienceBudget.poster
     );
   }
   return { issues };

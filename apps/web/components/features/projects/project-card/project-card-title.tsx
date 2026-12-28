@@ -4,7 +4,7 @@ interface ProjectCardTitleProps {
 }
 
 export const ProjectCardTitle = ({ main, sub }: ProjectCardTitleProps) => (
-  <h3 className="font-medium text-foreground text-md">
+  <h3 className="font-medium text-foreground">
     {main}
     {sub && (
       <span className="text-muted-foreground">

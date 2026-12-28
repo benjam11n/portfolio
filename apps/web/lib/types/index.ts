@@ -46,7 +46,6 @@ export interface Experience {
   points: string[];
   icon: string;
   preview_video?: string;
-  preview_poster?: string;
   iconBackgroundColor?: string;
   iconScale?: number;
 }

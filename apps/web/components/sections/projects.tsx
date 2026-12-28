@@ -1,5 +1,5 @@
 import { ProjectCard } from "@/components/features/projects/project-card";
-import { ProjectsReveal } from "@/components/sections/projects-reveal";
+import { SectionReveal } from "@/components/sections/section-reveal";
 import { SectionCard } from "@/components/shared/section-card";
 import { PROJECTS } from "@/lib/constants/projects";
 
@@ -16,10 +16,10 @@ const cards = PROJECTS.map((project) => ({
 
 export const Projects = () => (
   <SectionCard id="projects" title="Projects">
-    <ProjectsReveal>
+    <SectionReveal section="projects" className="grid grid-cols-1 gap-4">
       {cards.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}
-    </ProjectsReveal>
+    </SectionReveal>
   </SectionCard>
 );

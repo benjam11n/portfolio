@@ -7,7 +7,6 @@ test.describe("Project Pages", () => {
     ({ browserName }) => browserName !== "chromium",
     "Full project route coverage stays Chromium-only"
   );
-  test.setTimeout(60_000);
 
   for (const slug of projectSlugs) {
     test(`${slug} loads correctly`, async ({ page }) => {
@@ -45,26 +44,22 @@ test.describe("Project Pages", () => {
     });
     await page.goto("/projects/zucchini");
     await waitForPageReady(page);
+    await expect(page.locator('img[alt$=" hero"]')).toBeVisible();
     await expect(page.locator("html")).not.toHaveAttribute("data-hero-hidden");
   });
 
   test("keeps the project hero still with reduced motion", async ({ page }) => {
+    await page.addInitScript(() =>
+      document.addEventListener("animationstart", (event) => {
+        if (event.animationName === "rise")
+          document.documentElement.dataset.riseStarted = "true";
+      })
+    );
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/projects/zucchini");
     await waitForPageReady(page);
     await expect(page.locator("h1")).toBeVisible();
-    expect(
-      await page.evaluate(
-        () =>
-          document
-            .getAnimations()
-            .filter(
-              (animation) =>
-                animation instanceof CSSAnimation &&
-                animation.animationName === "rise"
-            ).length
-      )
-    ).toBe(0);
+    await expect(page.locator("html")).not.toHaveAttribute("data-rise-started");
   });
 
   test("loads the overview video only when visible", async ({ page }) => {
@@ -84,6 +79,12 @@ test.describe("Project Pages", () => {
     await expect(page.getByRole("dialog").locator("video")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    const hero = page
+      .getByRole("link", { name: "Back to portfolio" })
+      .locator("..");
+    await expect(hero).toHaveClass(/animate-rise/);
+    await page.keyboard.press("Escape");
+    await expect(hero).not.toHaveClass(/animate-rise/);
   });
 
   test("project previews pause on exit and respect reduced motion", async ({

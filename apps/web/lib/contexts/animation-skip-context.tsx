@@ -12,7 +12,7 @@ export const AnimationSkipProvider = ({
   const [skipAnimations, setSkipAnimations] = useState(false);
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!event.repeat && event.key === "Escape") {
+      if (!event.defaultPrevented && !event.repeat && event.key === "Escape") {
         setSkipAnimations((current) => !current);
       }
     };

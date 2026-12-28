@@ -1,4 +1,4 @@
-/** SEO constants for Portfolio */
+import { keys } from "@repo/next-config/keys";
 
 export const KEYWORDS = [
   "react",
@@ -57,9 +57,10 @@ export const ICONS = {
   shortcut: "/favicon.ico",
 };
 
+const env = keys();
 export const VERIFICATION = {
-  yahoo: process.env.YAHOO_SITE_VERIFICATION || "",
-  yandex: process.env.YANDEX_SITE_VERIFICATION || "",
+  yahoo: env.YAHOO_SITE_VERIFICATION || "",
+  yandex: env.YANDEX_SITE_VERIFICATION || "",
 } as const;
 
 export const THEME_COLOR = "#000000";
@@ -85,9 +86,6 @@ export const DEFAULT_IMAGE = {
 
 export const OTHER_META = {
   "apple-mobile-web-app-capable": "yes",
-  "apple-mobile-web-app-status-bar-style": "default",
-  "apple-mobile-web-app-title": APPLICATION_NAME,
-  "application-name": APPLICATION_NAME,
   "color-scheme": "dark",
   "msapplication-TileColor": MSAPPLICATION_TILE_COLOR,
   "theme-color": THEME_COLOR,

@@ -42,11 +42,7 @@
   ],
   "overrides": [
     {
-      "files": [
-        "**/use-experience-expand.ts",
-        "**/card-3d/hooks.ts",
-        "**/magnetic.tsx"
-      ],
+      "files": ["**/card-3d/hooks.ts", "**/magnetic.tsx"],
       "rules": {
         "react/refs": "off"
       }

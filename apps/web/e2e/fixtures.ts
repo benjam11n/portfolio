@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-// All project slugs to test
 export const projectSlugs = [
   "disknee",
   "twinAI",
@@ -9,7 +8,6 @@ export const projectSlugs = [
   "birds-of-a-feather",
 ] as const;
 
-// Wait for page to be fully loaded
 export const waitForPageReady = async (page: Page) => {
   await page.waitForLoadState("networkidle");
 };
@@ -23,3 +21,16 @@ export const enableMotion = async (page: Page) => {
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
 };
+
+export const screenshotStyles = `
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    caret-color: transparent !important;
+  }
+
+  video {
+    visibility: hidden !important;
+  }
+`;

@@ -26,8 +26,8 @@ Every animation needs a path that shows its final state immediately:
 - `useShouldReduceMotion` covers the reduced-motion preference, data saver, and
   lower-powered devices.
 - `useAnimationSkipContext` is toggled by Escape.
-- `useShouldSkipEntranceAnimation` adds late mounts to the Escape toggle. Use it
-  for entrances, passing the result to `useScrollReveal` as `skipAnimations`.
+- `useShouldSkipEntranceAnimation` adds late mounts to the Escape toggle.
+  `useScrollReveal` applies it automatically.
 
 The background dither is a deliberate exception: lower-powered devices and data
 saver get a cheaper version instead of a static one. Only the reduced-motion

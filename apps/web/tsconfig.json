@@ -4,8 +4,7 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "types": ["@testing-library/jest-dom/vitest", "vitest/globals"],
-    "strictNullChecks": true
+    "types": ["@testing-library/jest-dom/vitest", "vitest/globals"]
   },
   "include": [
     "next-env.d.ts",

@@ -1,7 +1,4 @@
 {
   "extends": "./base.json",
-  "include": ["./validation/base-check.ts"],
-  "compilerOptions": {
-    "strictNullChecks": true
-  }
+  "include": ["./validation/base-check.ts"]
 }

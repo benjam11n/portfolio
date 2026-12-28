@@ -1,9 +1,9 @@
 "use client";
 
 import { Analytics } from "@vercel/analytics/react";
+import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 
-import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimationSkipProvider } from "@/lib/contexts/animation-skip-context";
 

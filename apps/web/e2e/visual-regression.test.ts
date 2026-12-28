@@ -1,24 +1,13 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-import { waitForPageReady } from "./fixtures";
+import { screenshotStyles, waitForPageReady } from "./fixtures";
 
 const VIEWPORT = { height: 900, width: 1440 };
 
 const prepareStablePage = async (page: Page) => {
   await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        caret-color: transparent !important;
-      }
-
-      video {
-        visibility: hidden !important;
-      }
-    `,
+    content: screenshotStyles,
   });
   await page.evaluate(() => document.fonts.ready);
 

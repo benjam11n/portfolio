@@ -2,7 +2,7 @@
 
 import { logger } from "@repo/logger";
 import { RotateCcw } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -13,12 +13,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const handleReset = useCallback(() => {
-    reset();
-  }, [reset]);
-
   useEffect(() => {
-    // Log the error to an error reporting service
     logger.error(error);
   }, [error]);
 
@@ -31,7 +26,7 @@ export default function GlobalError({
         </h2>
         <p className="text-muted-foreground">An unexpected error occurred.</p>
       </div>
-      <Button onClick={handleReset}>
+      <Button onClick={reset}>
         <RotateCcw className="mr-2 h-4 w-4" />
         Try again
       </Button>

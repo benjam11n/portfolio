@@ -1,4 +1,4 @@
-import { BorderedImage } from "@/components/shared/bordered-image";
+import { ProjectLogo } from "@/components/features/projects/project-logo";
 import type { ProjectSummary } from "@/lib/types";
 
 interface ProjectCardLogoOverlayProps {
@@ -12,20 +12,7 @@ export const ProjectCardLogoOverlay = ({
 }: ProjectCardLogoOverlayProps) => (
   <div className="absolute inset-0 flex items-center justify-center bg-black/5 transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0">
     <div className="flex items-center gap-3 rounded-2xl bg-black/10 px-6 py-3 backdrop-blur-md">
-      {project.logo && (
-        <BorderedImage
-          alt={`${project.title} logo`}
-          backgroundColor={project.logoStyle?.backgroundColor}
-          colorDark={project.logoStyle?.colorDark}
-          colorLight={project.logoStyle?.colorLight}
-          containerClassName="h-10 w-10 shrink-0"
-          height={32}
-          imageClassName="p-1.5 object-contain"
-          src={project.logo}
-          style={{ transform: "scale(1.5)" }}
-          width={32}
-        />
-      )}
+      {project.logo && <ProjectLogo project={project} variant="card" />}
       <span className="font-bold text-2xl text-white tracking-tight drop-shadow-md">
         {mainTitle}
       </span>

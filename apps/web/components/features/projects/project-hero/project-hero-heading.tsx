@@ -1,5 +1,4 @@
-import { PROJECT_HERO_LOGO_SIZE } from "@/components/features/projects/project-hero/constants";
-import { BorderedImage } from "@/components/shared/bordered-image";
+import { ProjectLogo } from "@/components/features/projects/project-logo";
 import type { Project } from "@/lib/types";
 
 interface ProjectHeroHeadingProps {
@@ -12,20 +11,7 @@ export const ProjectHeroHeading = ({
   title,
 }: ProjectHeroHeadingProps) => (
   <div className="mb-4 flex items-center gap-4">
-    {project.logo && (
-      <BorderedImage
-        alt={`${project.title} logo`}
-        backgroundColor={project.logoStyle?.backgroundColor}
-        colorDark={project.logoStyle?.colorDark}
-        colorLight={project.logoStyle?.colorLight}
-        containerClassName="h-12 w-12 shrink-0"
-        height={PROJECT_HERO_LOGO_SIZE}
-        imageClassName="p-2 object-contain"
-        src={project.logo}
-        style={{ transform: "scale(1.5)" }}
-        width={PROJECT_HERO_LOGO_SIZE}
-      />
-    )}
+    {project.logo && <ProjectLogo project={project} variant="hero" />}
     <h1 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl">
       {title}
     </h1>

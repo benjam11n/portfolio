@@ -11,7 +11,7 @@ export const AboutContent = ({ skip }: { skip: boolean }) => (
   <>
     <div
       className={cn(
-        "text-foreground text-md leading-relaxed",
+        "text-foreground leading-relaxed",
         !skip && "motion-safe:animate-rise"
       )}
     >

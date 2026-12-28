@@ -19,17 +19,11 @@ export const Magnetic = ({ children, strength = 0.35 }: MagneticProps) => {
   const isMobile = useMobileDetection();
   const shouldDisable = shouldReduceMotion || isMobile;
 
-  const gsapContext = useGSAP({ scope: ref });
-  const contextSafe =
-    gsapContext?.contextSafe ?? ((fn: (...args: never[]) => void) => fn);
-
   const moveX = useRef<((value: number) => void) | null>(null);
   const moveY = useRef<((value: number) => void) | null>(null);
 
-  useGSAP(
+  const { contextSafe } = useGSAP(
     () => {
-      // If user prefers reduced motion, don't enable magnetic pull effect
-      // This respects accessibility preferences and avoids motion sickness
       if (shouldDisable) {
         return;
       }
@@ -43,18 +37,13 @@ export const Magnetic = ({ children, strength = 0.35 }: MagneticProps) => {
         ease: "elastic.out(1, 0.3)",
       });
     },
-    { scope: ref }
+    { scope: ref, dependencies: [shouldDisable], revertOnUpdate: true }
   );
 
   const handleMouseMove = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = e;
     const { height, width, left, top } =
-      ref.current?.getBoundingClientRect() || {
-        height: 0,
-        left: 0,
-        top: 0,
-        width: 0,
-      };
+      e.currentTarget.getBoundingClientRect();
 
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);

@@ -6,6 +6,26 @@ import { ScrollLink } from "./scroll-link";
 vi.mock(import("next/navigation"));
 
 describe(ScrollLink, () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.location.hash = "";
+  });
+  it.each(["ctrlKey", "metaKey", "shiftKey", "altKey"])(
+    "preserves %s clicks on the current hash",
+    (key) => {
+      vi.mocked(usePathname).mockReturnValue("/");
+      window.location.hash = "#projects";
+      render(
+        <>
+          <ScrollLink href="#projects">Projects</ScrollLink>
+          <section id="projects" />
+        </>
+      );
+      expect(fireEvent.click(screen.getByRole("link"), { [key]: true })).toBe(
+        true
+      );
+    }
+  );
   it("does not intercept first-time same-page anchor clicks", () => {
     vi.mocked(usePathname).mockReturnValue("/");
     window.location.hash = "";

@@ -1,11 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { useMobileDetection } from "@/lib/hooks/utils/use-mobile-detection";
-
 import { ExperienceItem } from "./experience-item";
-
-vi.mock(import("@/lib/hooks/utils/use-mobile-detection"));
 
 const mockExperience = {
   icon: "/company-logo.png",
@@ -23,10 +19,22 @@ const TEXT_INTEGRATED = /Integrated/;
 const TEXT_IMPROVED = /improved performance by 50%/;
 
 describe(ExperienceItem, () => {
-  beforeEach(() => {
-    vi.mocked(useMobileDetection).mockReturnValue(false);
+  it("loads the experience preview only while open", async () => {
+    const { container } = render(
+      <ExperienceItem
+        item={{ ...mockExperience, preview_video: "/preview.mp4" }}
+      />
+    );
+    const button = screen.getByRole("button");
+    expect(container.querySelector("video")).toBeNull();
+    await userEvent.click(button);
+    expect(container.querySelector("video")).toHaveAttribute(
+      "src",
+      "/preview.mp4"
+    );
+    await userEvent.click(button);
+    expect(container.querySelector("video")).toBeNull();
   });
-
   it("renders experience details", () => {
     render(<ExperienceItem item={mockExperience} />);
     expect(screen.getByText("Test Company")).toBeDefined();
@@ -37,11 +45,9 @@ describe(ExperienceItem, () => {
   it("renders markdown points accurately", () => {
     render(<ExperienceItem item={mockExperience} />);
 
-    // Check for bold text rendering
     const strongText = screen.getByText("AI features");
     expect(strongText.tagName).toBe("STRONG");
 
-    // Check for normal text
     expect(screen.getByText(TEXT_INTEGRATED)).toBeDefined();
     expect(screen.getByText(TEXT_IMPROVED)).toBeDefined();
   });

@@ -71,65 +71,37 @@ describe(auditHomepageMedia, () => {
     expect(result.issues).toStrictEqual([]);
   });
 
-  it("fails oversized preview video", () => {
+  it.each([
+    ["chip", "preview_video", "preview.mp4", 70000],
+    ["chip", "preview_poster", "preview-poster.jpg", 40000],
+    ["twinAI", "hero_image", "hero.png", 400000],
+  ] as const)("rejects oversized %s %s", (itemId, field, file, actualBytes) => {
     const publicDir = createPublicDir();
     seedValidHomepageMedia(publicDir);
-    writeFileOfSize(publicDir, "/projects/chip/preview.mp4", 70_000);
-
-    const result = auditHomepageMedia({ publicDir });
-
-    expect(
-      result.issues.some(
-        (issue) => issue.itemId === "chip" && issue.field === "preview_video"
-      )
-    ).toBeTruthy();
+    writeFileOfSize(publicDir, "/projects/" + itemId + "/" + file, actualBytes);
+    expect(auditHomepageMedia({ publicDir }).issues).toMatchObject([
+      { itemId, field, actualBytes },
+    ]);
   });
 
-  it("fails oversized poster", () => {
+  it.each([
+    ["video.mp4", "points at full demo video"],
+    ["not-preview.mp4", "must point at preview.mp4"],
+  ])("rejects %s as a preview", (file, reason) => {
     const publicDir = createPublicDir();
     seedValidHomepageMedia(publicDir);
-    writeFileOfSize(publicDir, "/projects/chip/preview-poster.jpg", 40_000);
-
-    const result = auditHomepageMedia({ publicDir });
-
-    expect(
-      result.issues.some(
-        (issue) => issue.itemId === "chip" && issue.field === "preview_poster"
-      )
-    ).toBeTruthy();
-  });
-
-  it("fails oversized hero image", () => {
-    const publicDir = createPublicDir();
-    seedValidHomepageMedia(publicDir);
-    writeFileOfSize(publicDir, "/projects/twinAI/hero.png", 400_000);
-
-    const result = auditHomepageMedia({ publicDir });
-
-    expect(
-      result.issues.some(
-        (issue) => issue.itemId === "twinAI" && issue.field === "hero_image"
-      )
-    ).toBeTruthy();
-  });
-
-  it("fails when preview points at full demo video", () => {
-    const publicDir = createPublicDir();
-    seedValidHomepageMedia(publicDir);
-    writeFileOfSize(publicDir, "/projects/chip/video.mp4", 10_000);
+    const preview_video = "/projects/chip/" + file;
+    writeFileOfSize(publicDir, preview_video, 10000);
     const projects = PROJECTS.map((project) =>
-      project.id === "chip"
-        ? { ...project, preview_video: "/projects/chip/video.mp4" }
-        : project
+      project.id === "chip" ? { ...project, preview_video } : project
     );
-
-    const result = auditHomepageMedia({ projects, publicDir });
-
-    expect(
-      result.issues.some(
-        (issue) => issue.itemId === "chip" && issue.field === "preview_video"
-      )
-    ).toBeTruthy();
+    expect(auditHomepageMedia({ projects, publicDir }).issues).toContainEqual(
+      expect.objectContaining({
+        itemId: "chip",
+        field: "preview_video",
+        message: expect.stringContaining(reason),
+      })
+    );
   });
 
   it("fails homepage GIF reference", () => {

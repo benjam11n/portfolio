@@ -21,7 +21,7 @@ export const ExperienceSummary = ({
 }: ExperienceSummaryProps) => (
   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div className="flex items-center gap-3">
-      <ExperienceIcon item={item} shouldReduceMotion={shouldReduceMotion} />
+      <ExperienceIcon item={item} playPreview={isOpen && !shouldReduceMotion} />
       <div>
         <h3 className="font-bold text-base" id={headingId}>
           {item.name}

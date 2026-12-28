@@ -7,6 +7,8 @@ import type { RefObject } from "react";
 
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
 
+import { useShouldSkipEntranceAnimation } from "./use-should-skip-entrance-animation";
+
 if (typeof window !== "undefined") {
   gsapCore.registerPlugin(ScrollTrigger);
 }
@@ -21,11 +23,9 @@ export interface RevealStep {
 export const useScrollReveal = (
   containerRef: RefObject<HTMLElement | null>,
   steps: RevealStep[],
-  {
-    skipAnimations = false,
-    start = "top 85%",
-  }: { skipAnimations?: boolean; start?: string } = {}
+  { start = "top 85%" }: { start?: string } = {}
 ) => {
+  const skipAnimations = useShouldSkipEntranceAnimation();
   const skip = useShouldReduceMotion() || skipAnimations;
 
   useGSAP(

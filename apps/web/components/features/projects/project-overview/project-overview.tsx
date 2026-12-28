@@ -11,10 +11,8 @@ interface ProjectOverviewProps {
 
 export const ProjectOverview = ({ project }: ProjectOverviewProps) => (
   <ProjectOverviewReveal>
-    <div className="space-y-4">
-      <div className="overview-text max-w-2xl text-lg text-muted-foreground leading-relaxed">
-        <LightweightMarkdown>{project.subdesc || ""}</LightweightMarkdown>
-      </div>
+    <div className="overview-text max-w-2xl text-lg text-muted-foreground leading-relaxed">
+      <LightweightMarkdown>{project.subdesc || ""}</LightweightMarkdown>
     </div>
 
     <ProjectFeatureList features={project.features ?? []} />
